@@ -148,7 +148,7 @@ spec:
     source: tpsc14busybox
   recurrenceRule: |-
     DTSTART:20240901T000200Z
-    RRULE:FREQ=MINUTELY;INTERVAL=1
+    RRULE:FREQ=MINUTELY;INTERVAL=5
   sourceAppVaultRef: ontap-vault
   sourceApplicationName: bbox
   sourceApplicationUID: $APPID
@@ -172,8 +172,8 @@ $ tridentctl-protect get amr -n tpsc14busyboxdr --context kub2-admin@kub2
 +----------+------------+------------------+-----------------+-----------------------+---------------+-------------+-------+-------+
 
 $ kubectl get tamu -n tpsc14busyboxdr --kubeconfig=/root/.kube/config_rhel5
-NAME                        NAMESPACE        STATE       COMPLETIONTIME
-amu-a1b2c3d4-tmr-e5f6a7b8   tpsc14busyboxdr  Succeeded   35s
+NAME                                                                                NAMESPACE         STATE       COMPLETIONTIME
+amu-cac25fcb-bad6-4710-a120-1ae689a4f8eb-tmr-54310a00-5f19-4fef-b71f-ffdde28964f3   tpsc14busyboxdr   Succeeded   30s
 
 $ kubectl get pvc -n tpsc14busyboxdr --kubeconfig=/root/.kube/config_rhel5
 NAME     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
@@ -219,7 +219,7 @@ $ tridentctl-protect get snapshot -n tpsc14busybox
 
 Promoting `bboxsnap2` is an older-snapshot failover only after a **newer** snapshot has been transferred. If you promote while `bboxsnap2` is still the latest transferred copy, you are failing over to the current copy.
 
-Note the `COMPLETIONTIME` of the current `tamu`, then wait for the next one-minute cycle. A new `tamu` reaches `Succeeded` after `bboxsnap3` completed. The replicated-snapshot folder then also shows a `bboxsnap3` prefix:
+Note the `COMPLETIONTIME` of the current `tamu`, then wait for the next five-minute cycle. A new `tamu` reaches `Succeeded` after `bboxsnap3` completed. The replicated-snapshot folder then also shows a `bboxsnap3` prefix:
 
 ```bash
 $ kubectl get tamu -n tpsc14busyboxdr --kubeconfig=/root/.kube/config_rhel5

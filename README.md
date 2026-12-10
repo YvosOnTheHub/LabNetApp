@@ -28,7 +28,7 @@ Try using some of the shortcuts you will find in the the [Addenda0](Kubernetes_v
 
 <div align="center">
 
-| Scenarios 0–15 | Scenarios 16–30 |
+| Scenarios 0–15 | Scenarios 16–31 |
 |---|---|
 | [0.](Kubernetes_v6/Trident_Scenarios/Scenario00) Best Practices & Advices | [16.](Kubernetes_v6/Trident_Scenarios/Scenario16) Performance control |
 | [1.](Kubernetes_v6/Trident_Scenarios/Scenario01) Install Trident (26.10.0) | [17.](Kubernetes_v6/Trident_Scenarios/Scenario17) HAProxy and Trident |
@@ -65,6 +65,7 @@ Try using some of the shortcuts you will find in the the [Addenda0](Kubernetes_v
 [12.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario12) Ch-ch-ch-changes   
 [13.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario13) Consistent snapshot of a database inside a KubeVirt VM  
 [14.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario14) Fail over an old snapshot  
+[15.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario15) AppVault encryption & password rotation  
 
 
 ## Addendum  

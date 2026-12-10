@@ -60,3 +60,10 @@ $ tridentctl-protect version
 There are 2 scripts in this folder that can perform the installation automatically:  
 - _all_in_one_rhel3.sh_: installs Trident Protect on RHEL3  
 - _all_in_one_rhel5.sh_: installs Trident Protect on RHEL5
+
+
+<!--
+To uninstall Trident Protect
+helm delete trident-protect -n trident protect
+kubectl delete validatingwebhookconfiguration trident-protect-validating-webhook-configurations
+-->
