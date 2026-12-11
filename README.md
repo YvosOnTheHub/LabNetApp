@@ -66,6 +66,7 @@ Try using some of the shortcuts you will find in the the [Addenda0](Kubernetes_v
 [13.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario13) Consistent snapshot of a database inside a KubeVirt VM  
 [14.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario14) Fail over an old snapshot  
 [15.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario15) AppVault encryption & password rotation  
+[16.](Kubernetes_v6/Trident_Protect_Scenarios/Scenario16) Inspecting snapshot and backup resources  
 
 
 ## Addendum  
