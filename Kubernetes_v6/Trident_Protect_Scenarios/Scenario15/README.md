@@ -13,6 +13,10 @@ Trident Protect provides two ways to protect this data with custom passwords:
 
 > **Recommended:** use `--vault-password-secret-ref` (`spec.vaultPasswordSecretRef`) to encrypt the content of the AppVault. It covers both the application metadata and the data mover repositories, and it is the only method that supports password rotation. The `--data-mover-password-secret-ref` (`spec.dataMoverPasswordSecretRef`) method only encrypts the volume data and is kept for backward compatibility.  
 
+With `vaultPasswordSecretRef`, that Secret's `VAULT_PASSWORD` becomes the Kopia/Restic repository password once any rotation finishes. At that point `status.repositoryPasswordSecretRef` equals the vault Secret. Volume data was already encrypted before this. Without a custom Secret, the repositories use the default password.  
+
+Rotating does not re-encrypt data, because the password only wraps a master key. The rotation job runs `kopia repository change-password` and `restic key passwd` per repository. Metadata archives only rewrap their key. So rotation time grows with the number of repositories, not with the amount of data (TB). Schedules pause while it runs.  
+
 Prerequisites, already covered by the previous scenarios:  
 - Trident and Trident Protect on the primary Kubernetes cluster ([Scenario01](../Scenario01/) & [Scenario02](../Scenario02/)).  
 - The storage class `storage-class-nfs` & a VolumeSnapshotClass.  
